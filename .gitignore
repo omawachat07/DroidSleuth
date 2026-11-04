@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+backend/venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.pytest_cache/
+*.db
+droidsleuth.db
+/tmp/
+
+# Node / React
+node_modules/
+frontend/node_modules/
+frontend/dist/
+.DS_Store
+*.local
+
+# Environment & Secrets
+.env
+.env.production

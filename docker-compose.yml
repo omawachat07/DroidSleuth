@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://droidsleuth:sleuthpass@db:5432/droidsleuth_db
+      - TEMP_DIR=/tmp/droidsleuth
+      - MAX_UPLOAD_SIZE_MB=50
+      - ENABLE_PUBLIC_UPLOADS=true
+    volumes:
+      - ./backend:/app/backend
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      - POSTGRES_USER=droidsleuth
+      - POSTGRES_PASSWORD=sleuthpass
+      - POSTGRES_DB=droidsleuth_db
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U droidsleuth -d droidsleuth_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:
