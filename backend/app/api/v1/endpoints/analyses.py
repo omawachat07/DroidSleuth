@@ -78,9 +78,14 @@ async def upload_and_analyze_apk(
     # Magic byte verification
     with open(temp_apk_path, "rb") as f:
         magic = f.read(4)
-        if magic != b"PK\x03\x04":
-            os.remove(temp_apk_path)
-            raise HTTPException(status_code=400, detail="Invalid file signature. File is not a valid ZIP/APK archive.")
+    
+    if magic != b"PK\x03\x04":
+        if os.path.exists(temp_apk_path):
+            try:
+                os.remove(temp_apk_path)
+            except Exception:
+                pass
+        raise HTTPException(status_code=400, detail="Invalid file signature. File is not a valid ZIP/APK archive.")
 
     # Insert analysis record
     sanitized_name = os.path.basename(file.filename)
