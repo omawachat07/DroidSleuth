@@ -23,6 +23,8 @@ wheels/
 *.egg
 .pytest_cache/
 *.db
+*.sqlite
+*.sqlite3
 droidsleuth.db
 /tmp/
 
@@ -35,4 +37,12 @@ frontend/dist/
 
 # Environment & Secrets
 .env
-.env.production
+.env.*
+!.env.example
+*.pem
+*.key
+
+# APK Artifacts & Scratch files
+*.apk
+sample_apks/*.apk
+/tmp/droidsleuth/
