@@ -150,4 +150,4 @@ docker-compose up --build
 ---
 
 ## 📄 License
-This project is licensed under the MIT License.
+This project is proprietary and all rights are reserved by Om Awachat. Copying, redistribution, modification, reuse, commercial use, and creating or publishing derivative projects require prior express written permission. See [LICENSE](LICENSE).
