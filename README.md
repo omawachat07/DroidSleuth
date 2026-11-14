@@ -1,11 +1,10 @@
-# DroidSleuth — Static Android APK Security Assessment Platform
+<p align="center">
+  <img src="frontend/public/favicon.svg" alt="DroidSleuth logo" width="220">
+</p>
 
-[![Python](https://img.shields.io/badge/Python-3.11%20%7C%203.14-blue.svg)](https://python.org)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688.svg)](https://fastapi.tiangolo.com)
-[![React](https://img.shields.io/badge/React-18-61DAFB.svg)](https://react.dev)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.0+-3178C6.svg)](https://www.typescriptlang.org)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-38B2AC.svg)](https://tailwindcss.com)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+# DroidSleuth — Android APK Security Assessment
+
+**DroidSleuth** — A static Android application security workbench for APK inspection, manifest analysis, bytecode review, risk assessment, and reporting.
 
 DroidSleuth is a static application security testing (SAST) platform tailored for Android mobile applications. It unpacks `.apk` archives, validates archive safety (Zip Slip and Zip Bomb defenses), decodes binary Android manifests, supervises Dalvik bytecode decompilation (JADX), evaluates static security rules, calculates explainable risk scores (0–100), and exports stakeholder-ready PDF reports and machine-readable JSON data.
 
